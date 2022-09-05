@@ -5,6 +5,15 @@ To use.
 * call SetBuffer and pass the entire text via the method argument
 * call ScanNext function and read its result. You should stop at any time you find '''ytkEof''' or '''ytkError'''
 
-===TYamlScanner===
+=TYamlScanner=
 The class implements scanning of the text input buffer treating it as a YAML input (starting with the first character)
-
+==Fields==
+*buf - the text buffer set by SetBuffer method. Assume readonly.
+*idx - the current index where the scan will continue with the next ScanNext. (adjustable, if needed).
+*tokenIdent - the indentation level for the last token scanned.
+*identQuotes - the quoting used for the last ident found. 
+:0 - it's a plain token (hello world)
+:1 - single quotes token ('hello world')
+:2 - double quotes token ("hello world")
+*text - raw text of the token
+*blockcount - the counter of blocks  started/closed (without tracking of the proper closing tracking). It's used to perform proper parser of "implicit keys". (adjustable, if needed)
