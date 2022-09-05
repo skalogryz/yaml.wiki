@@ -1,4 +1,4 @@
-The scanner is to perform the scanning of the input.
+The scanner is to perform the scanning of the input. '''yamlscanner.pas'''
 
 To use.
 * create '''TYamlScanner''' class
