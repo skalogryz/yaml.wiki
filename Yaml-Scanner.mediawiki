@@ -1,0 +1,10 @@
+The scanner is to perform the scanning of the input.
+
+To use.
+* create '''TYamlScanner''' class
+* call SetBuffer and pass the entire text via the method argument
+* call ScanNext function and read its result. You should stop at any time you find '''ytkEof''' or '''ytkError'''
+
+===TYamlScanner===
+The class implements scanning of the text input buffer treating it as a YAML input (starting with the first character)
+
