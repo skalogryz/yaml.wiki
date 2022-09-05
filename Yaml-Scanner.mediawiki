@@ -52,11 +52,11 @@ The following list of tokens is returned by ScanNext method
 |
 |-
 |ytkBlockOpen
-|[
+| [
 |
 |-
 |ytkBlockClose
-|]
+| ]
 |
 |-
 |ytkMapStart
