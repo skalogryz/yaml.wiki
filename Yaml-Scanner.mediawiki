@@ -6,7 +6,9 @@ To use.
 * call ScanNext function and read its result. You should stop at any time you find '''ytkEof''' or '''ytkError'''
 
 =TYamlScanner=
-The class implements scanning of the text input buffer treating it as a YAML input (starting with the first character)
+The class implements scanning of the text input buffer treating it as a YAML input (starting with the first character).
+
+Class doesn't raise any exceptions. 
 ==Fields==
 *'''buf''' - the text buffer set by SetBuffer method. Assume readonly.
 *'''idx''' - the current index where the scan will continue with the next ScanNext. (adjustable, if needed).
@@ -20,5 +22,96 @@ The class implements scanning of the text input buffer treating it as a YAML inp
 *blockcount - the counter of blocks  started/closed (without tracking of the proper closing tracking). It's used to perform proper parser of "implicit keys". (adjustable, if needed)
 *'''isNewField''' - the private field, indicating if the whitespaces should be scanner to determine the indentation of the next token. (there's no need to keep it private)
 ==Methods==
-* '''ScanNext''' - scans for the next token in the the input buffer, starting at the "idx" field. If the last scan finished with the end-of-line token, scans for the indentation offset
-* '''SetBuffer''' - passes the text buffer for the scanner to scan. The method resets "idx", "isNewLine" field as well.
+* '''ScanNext''' - scans for the next token in the the input buffer, starting at the "idx" field. If the last scan finished with the end-of-line token, scans for the indentation offset. The method doesn't raise any exceptions
+* '''SetBuffer''' - passes the text buffer for the scanner to scan. The method resets "idx", "isNewLine" field as well. The method doesn't raise any exceptions
+==Tokens==
+The following list of tokens is returned by ScanNext method
+{|
+|Token
+|Character
+|
+|-
+|ytkEof 
+|
+|ran out of '''buf'''
+|-
+|ytkError 
+|
+|an unexpected character was encountered
+|-
+|ytkSequence
+|-
+|
+|-
+|ytkMapValue
+|:
+|
+|-
+|ytkSeparator
+|,
+|
+|-
+|ytkBlockOpen
+|[
+|
+|-
+|ytkBlockClose
+|]
+|
+|-
+|ytkMapStart
+| {
+|
+|-
+|ytkMapClose
+| }
+|
+|-
+|ytkComment
+|#
+|any text going after '#' will be populated in '''text''' field
+|
+|ytkAnchor
+|&
+|
+|-
+|tkAlias
+|
+|
+|-
+|ytkNodeTag
+|
+|
+|-
+|ytkLiteral
+||
+|
+|-
+|ytkFolded
+|>
+|
+|-
+|ytkDirective
+|%
+|the contents of the line is parsed until the end of the line or a comment and copied to '''text'''
+|-
+|ytkReserved
+|@ or `
+|
+|-
+|ytkEoln
+|end of line chars
+|text is not populated
+|-
+|ytkIdent
+|
+|Either quoted or not quoted identifiers. No difference is made for the numbers
+|-
+|ytkStartOfDoc
+| ---
+|
+|-
+|ytkEndOfDoc 
+| ...
+|
+|}
