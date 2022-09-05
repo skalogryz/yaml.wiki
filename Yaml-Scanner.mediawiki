@@ -16,4 +16,9 @@ The class implements scanning of the text input buffer treating it as a YAML inp
 :1 - single quotes token ('hello world')
 :2 - double quotes token ("hello world")
 *text - raw text of the token
+*tabsSpaceMod - tabs to space modified. Default 1. YAML suggests that tabs cannot be used for indentation, but the world isn't perfect and thus the  scanner should somehow treat the tabs if met during scans. The parameter indicates how tabs are converted to spaces in order to figure out the indentation. The number of found tab characters will be multiplied by the value. Zero or negative values are treated as 1.
 *blockcount - the counter of blocks  started/closed (without tracking of the proper closing tracking). It's used to perform proper parser of "implicit keys". (adjustable, if needed)
+*isNewField - the private field, indicating if the whitespaces should be scanner to determine the indentation of the next token. (there's no need to keep it private)
+==Methods==
+* ScanNext - scans for the next token in the the input buffer, starting at the "idx" field. If the last scan finished with the end-of-line token, scans for the indentation offset
+* SetBuffer - passes the text buffer for the scanner to scan. The method resets "idx", "isNewLine" field as well.
